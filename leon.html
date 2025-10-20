@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invitation 🎉</title>
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: 
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1500&q=80")
+        center/cover no-repeat fixed;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.3);
+      max-width: 600px;
+      text-align: center;
+      color: #222;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      display: inline-block;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin: 4px;
+      color: #222;
+      font-weight: 600;
+    }
+
+    button, a.btn {
+      border: none;
+      background: #ff5a7a;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 6px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #statusArea {
+      display: none;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #0b6cff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>🎉 Tu es invité(e) !</h1>
+    <p>Viens célébrer avec nous — une soirée pleine de rires et de surprises 🌟</p>
+
+    <div>
+      <div class="chip">📅 31 octobre 2025</div>
+      <div class="chip">⏰ 19h00</div>
+      <div class="chip">📍 Chez Clara — 12 Rue du Parc</div>
+    </div>
+
+    <div>
+      <button id="rsvpYes">🎊 Je viens !</button>
+      <button id="rsvpMaybe" style="background:transparent;border:2px solid #ff5a7a;color:#ff5a7a;">🤔 Peut-être</button>
+      <a id="shareBtn" class="btn" href="#">💬 Partager</a>
+    </div>
+
+    <div id="statusArea">Merci ! Ta réponse a été enregistrée.</div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz03rsf94xGFQY0w82-vuNV_8Xyr6ctfwxlDIVXK0HlFyPGjKKNVtimE-KR_c5KWAQp6g/exec'; // <= mets ton URL ici !
+
+    async function sendResponse(response) {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ response })
+      });
+      document.getElementById('statusArea').style.display = 'block';
+      document.getElementById('statusArea').textContent = "✅ Réponse envoyée : " + response;
+    }
+
+    document.getElementById('rsvpYes').addEventListener('click', () => sendResponse('Je viens'));
+    document.getElementById('rsvpMaybe').addEventListener('click', () => sendResponse('Peut-être'));
+
+    // Partage WhatsApp
+    document.getElementById('shareBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      const msg = "🎉 Invitation : Viens à ma soirée le 31 octobre à 19h chez Clara ! 💃🕺 " + window.location.href;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+    });
+  </script>
+</body>
+</html>
